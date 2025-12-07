@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Island</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-island-tropical"></i> Adventure Island</h1>
+            <p class="subtitle">Исследуйте остров, собирайте сокровища и избегайте опасностей!</p>
+        </header>
+
+        <main>
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="player-stats">
+                        <div class="stat">
+                            <span class="stat-label">Здоровье:</span>
+                            <div class="health-bar">
+                                <div class="health-fill" id="health-bar"></div>
+                            </div>
+                            <span class="stat-value" id="health-value">100</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Энергия:</span>
+                            <div class="energy-bar">
+                                <div class="energy-fill" id="energy-bar"></div>
+                            </div>
+                            <span class="stat-value" id="energy-value">100</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Сокровища:</span>
+                            <span class="stat-value" id="treasure-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Шаги:</span>
+                            <span class="stat-value" id="steps-value">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Уровень:</span>
+                            <span class="stat-value" id="level-value">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-world">
+                    <div class="world-grid" id="game-grid"></div>
+                    <div class="controls">
+                        <div class="control-row">
+                            <button class="control-btn" id="btn-up" title="Вверх">
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
+                        </div>
+                        <div class="control-row">
+                            <button class="control-btn" id="btn-left" title="Влево">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <button class="control-btn" id="btn-down" title="Вниз">
+                                <i class="fas fa-arrow-down"></i>
+                            </button>
+                            <button class="control-btn" id="btn-right" title="Вправо">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="action-btn" id="btn-rest">
+                                <i class="fas fa-bed"></i> Отдых
+                            </button>
+                            <button class="action-btn" id="btn-new-game">
+                                <i class="fas fa-play"></i> Новая игра
+                            </button>
+                            <button class="action-btn" id="btn-help">
+                                <i class="fas fa-question-circle"></i> Помощь
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-log">
+                    <h3><i class="fas fa-scroll"></i> Журнал событий</h3>
+                    <div class="log-content" id="game-log"></div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Как играть</h3>
+                <ul>
+                    <li>Используйте кнопки управления или клавиши WASD/стрелки для перемещения</li>
+                    <li>Собирайте сокровища (<i class="fas fa-gem"></i>) для увеличения счета</li>
+                    <li>Избегайте ловушек (<i class="fas fa-skull-crossbones"></i>), которые отнимают здоровье</li>
+                    <li>Находите источники энергии (<i class="fas fa-bolt"></i>) для восстановления</li>
+                    <li>Каждое движение тратит энергию, отдых восстанавливает её</li>
+                    <li>Достигайте порталов (<i class="fas fa-portal-enter"></i>) для перехода на следующий уровень</li>
+                </ul>
+                <div class="legend">
+                    <h4><i class="fas fa-map"></i> Легенда</h4>
+                    <div class="legend-items">
+                        <div class="legend-item"><span class="cell player">P</span> - Игрок</div>
+                        <div class="legend-item"><span class="cell treasure">T</span> - Сокровище</div>
+                        <div class="legend-item"><span class="cell trap">X</span> - Ловушка</div>
+                        <div class="legend-item"><span class="cell energy">E</span> - Энергия</div>
+                        <div class="legend-item"><span class="cell portal">O</span> - Портал</div>
+                        <div class="legend-item"><span class="cell empty">.</span> - Пустая клетка</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Adventure Island &copy; 2023 | Игра создана для учебного проекта</p>
+            <p class="footer-info">Используйте стрелки на клавиатуре или кнопки управления для игры</p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно помощи -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-question-circle"></i> Помощь по игре</h2>
+                <button class="close-btn" id="close-help">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Цель игры</h3>
+                <p>Исследуйте остров, собирайте как можно больше сокровищ и переходите на следующие уровни, избегая опасностей.</p>
+                
+                <h3>Управление</h3>
+                <ul>
+                    <li><strong>Кнопки управления:</strong> Используйте кнопки со стрелками на экране</li>
+                    <li><strong>Клавиатура:</strong> Используйте клавиши WASD или стрелки</li>
+                    <li><strong>Отдых:</strong> Кнопка "Отдых" восстанавливает энергию, но тратит время</li>
+                </ul>
+                
+                <h3>Элементы игры</h3>
+                <div class="legend-modal">
+                    <div class="legend-row"><span class="cell player">P</span> - Вы, игрок</div>
+                    <div class="legend-row"><span class="cell treasure">T</span> - Сокровище (+10 к сокровищам)</div>
+                    <div class="legend-row"><span class="cell trap">X</span> - Ловушка (-20 здоровья)</div>
+                    <div class="legend-row"><span class="cell energy">E</span> - Энергия (+30 энергии)</div>
+                    <div class="legend-row"><span class="cell portal">O</span> - Портал (переход на следующий уровень)</div>
+                </div>
+                
+                <h3>Система оценок</h3>
+                <p>Ваш финальный счет зависит от:
+                <ul>
+                    <li>Количества собранных сокровищ</li>
+                    <li>Количества пройденных уровней</li>
+                    <li>Оставшегося здоровья в конце игры</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно окончания игры -->
+    <div class="modal" id="game-over-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="game-over-title"></h2>
+                <button class="close-btn" id="close-game-over">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="score-summary">
+                    <h3>Результаты игры</h3>
+                    <div class="score-item">
+                        <span>Собрано сокровищ:</span>
+                        <span id="final-treasure">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Пройдено уровней:</span>
+                        <span id="final-level">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Оставшееся здоровье:</span>
+                        <span id="final-health">0</span>
+                    </div>
+                    <div class="score-item total">
+                        <span>Итоговый счет:</span>
+                        <span id="final-score">0</span>
+                    </div>
+                </div>
+                <button class="action-btn large-btn" id="btn-play-again">
+                    <i class="fas fa-redo"></i> Играть снова
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
